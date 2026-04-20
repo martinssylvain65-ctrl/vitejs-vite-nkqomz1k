@@ -1,0 +1,51 @@
+import { useState } from "react";
+
+const actions = ["Move", "Attack", "Defend"];
+
+export default function App() {
+  const [p1, setP1] = useState("");
+    const [p2, setP2] = useState("");
+      const [result, setResult] = useState("");
+
+        function resolve() {
+            if (!p1 || !p2) return;
+
+                if (p1 === "Attack" && p2 !== "Defend") {
+                      setResult("Player 1 wins");
+                          } else if (p2 === "Attack" && p1 !== "Defend") {
+                                setResult("Player 2 wins");
+                                    } else if (p1 === p2) {
+                                          setResult("Draw");
+                                              } else {
+                                                    setResult("No decisive outcome");
+                                                        }
+                                                          }
+
+                                                            return (
+                                                                <div style={{ fontFamily: "sans-serif", padding: 20 }}>
+                                                                      <h1>SYNC Arena</h1>
+
+                                                                            <h2>Player 1</h2>
+                                                                                  {actions.map((a) => (
+                                                                                          <button key={a} onClick={() => setP1(a)}>
+                                                                                                    {a}
+                                                                                                            </button>
+                                                                                                                  ))}
+                                                                                                                        <p>Choice: {p1}</p>
+
+                                                                                                                              <h2>Player 2</h2>
+                                                                                                                                    {actions.map((a) => (
+                                                                                                                                            <button key={a} onClick={() => setP2(a)}>
+                                                                                                                                                      {a}
+                                                                                                                                                              </button>
+                                                                                                                                                                    ))}
+                                                                                                                                                                          <p>Choice: {p2}</p>
+
+                                                                                                                                                                                <br />
+
+                                                                                                                                                                                      <button onClick={resolve}>Resolve</button>
+
+                                                                                                                                                                                            <h2>{result}</h2>
+                                                                                                                                                                                                </div>
+                                                                                                                                                                                                  );
+                                                                                                                                                                                                  }
